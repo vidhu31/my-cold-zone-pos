@@ -471,7 +471,7 @@ export function PosTerminal({
         </div>
 
         {/* Single-Row Touch-Scrollable Category Tabs */}
-        <div className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto pb-1">
+        <div className="thin-scrollbar flex shrink-0 gap-2 overflow-x-auto pb-2">
           {categories.map((cat) => {
             const active = !search.trim() && selectedCategory === cat.id;
             return (

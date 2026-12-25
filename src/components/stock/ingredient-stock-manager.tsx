@@ -274,7 +274,7 @@ export function IngredientStockManager({
       <LowStockBanner items={lowStockItems} />
 
       {/* Category Filter Pills */}
-      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+      <div className="thin-scrollbar flex gap-2 overflow-x-auto pb-2">
         <button
           type="button"
           onClick={() => setCategoryFilter("ALL")}

@@ -423,7 +423,7 @@ export function MenuManager({
       {/* TAB 1: MENU ITEMS */}
       {tab === "items" && (
         <>
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+          <div className="thin-scrollbar flex gap-2 overflow-x-auto pb-2">
             <button
               type="button"
               onClick={() => setCategoryFilter("ALL")}
