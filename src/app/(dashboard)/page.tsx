@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { getShopSettings } from "@/lib/shop-settings";
 import { PosTerminal } from "@/components/pos/pos-terminal";
 
 const CATEGORY_ORDER = [
@@ -20,11 +21,7 @@ export default async function PosHomePage() {
   await requireUser();
 
   const [settings, categoriesRaw, products, ingredients] = await Promise.all([
-    prisma.shopSettings.upsert({
-      where: { id: "default" },
-      update: {},
-      create: { id: "default" },
-    }),
+    getShopSettings(),
     prisma.category.findMany({
       where: { isActive: true },
       select: { id: true, name: true },

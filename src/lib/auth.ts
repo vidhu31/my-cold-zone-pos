@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
@@ -127,7 +128,7 @@ export async function destroyCurrentSession(): Promise<void> {
  * Returns the authenticated user if the session cookie is valid, unexpired, and active.
  * In Kiosk Auto-Login mode (local shop tablet), falls back to the active shop owner account.
  */
-export async function getCurrentUser(): Promise<AuthUser | null> {
+export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
   const cookieStore = await cookies();
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
@@ -176,7 +177,7 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
   }
 
   return null;
-}
+});
 
 /**
  * Server Component / Server Action guard that redirects unauthenticated users to /login.

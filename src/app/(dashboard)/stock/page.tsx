@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { getShopSettings } from "@/lib/shop-settings";
 import {
   IngredientStockManager,
   type IngredientDTO,
@@ -10,10 +11,7 @@ export default async function StockPage() {
   await requireUser();
 
   const [settings, ingredientsRaw, movementsRaw] = await Promise.all([
-    prisma.shopSettings.findUnique({
-      where: { id: "default" },
-      select: { currencySymbol: true },
-    }),
+    getShopSettings(),
     prisma.ingredient.findMany({
       orderBy: [{ isActive: "desc" }, { category: "asc" }, { name: "asc" }],
     }),

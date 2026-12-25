@@ -1,6 +1,7 @@
 import { RoleName } from "@prisma/client";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { getShopSettings } from "@/lib/shop-settings";
 import {
   MenuManager,
   type MenuCategoryDTO,
@@ -11,10 +12,7 @@ export default async function MenuPage() {
   await requireUser([RoleName.ADMIN, RoleName.MANAGER]);
 
   const [settings, categoriesRaw, productsRaw] = await Promise.all([
-    prisma.shopSettings.findUnique({
-      where: { id: "default" },
-      select: { currencySymbol: true },
-    }),
+    getShopSettings(),
     prisma.category.findMany({
       orderBy: [{ isActive: "desc" }, { name: "asc" }],
       include: { _count: { select: { products: true } } },

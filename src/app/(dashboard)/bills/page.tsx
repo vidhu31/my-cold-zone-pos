@@ -1,17 +1,13 @@
 import { requireUser } from "@/lib/auth";
 import { getDayBillsReport } from "@/lib/bills-query";
-import { prisma } from "@/lib/db";
+import { getShopSettings } from "@/lib/shop-settings";
 import { BillHistory } from "@/components/bills/bill-history";
 
 export default async function BillsPage() {
   await requireUser();
 
   const [settings, report] = await Promise.all([
-    prisma.shopSettings.upsert({
-      where: { id: "default" },
-      update: {},
-      create: { id: "default" },
-    }),
+    getShopSettings(),
     getDayBillsReport(),
   ]);
 

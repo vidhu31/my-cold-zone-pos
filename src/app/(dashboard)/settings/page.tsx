@@ -1,16 +1,11 @@
 import { RoleName } from "@prisma/client";
 import { requireUser } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getShopSettings } from "@/lib/shop-settings";
 import { SettingsManager } from "@/components/settings/settings-manager";
 
 export default async function SettingsPage() {
   const user = await requireUser([RoleName.ADMIN, RoleName.MANAGER]);
-
-  const settings = await prisma.shopSettings.upsert({
-    where: { id: "default" },
-    update: {},
-    create: { id: "default" },
-  });
+  const settings = await getShopSettings();
 
   return (
     <SettingsManager
