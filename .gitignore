@@ -1,0 +1,29 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# Environment files
+.env
+.env*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local uploads & electron artifacts
+/public/uploads/*
+!/public/uploads/.gitkeep
+/dist-electron/
+*.sqlite
+*.db
+
+# TypeScript
+*.tsbuildinfo
