@@ -149,22 +149,17 @@ export function SidebarShell({
             <OfflineSyncIndicator />
             <TabletControls />
             {!kioskAutoLogin && (
-              <>
-                <span className="hidden text-xs text-muted-foreground lg:inline">
-                  {user.name}
+              <Button
+                variant="outline"
+                className="h-10 px-3"
+                onClick={handleLogout}
+                disabled={loggingOut}
+              >
+                <LogOut className="h-4 w-4" />
+                <span className="hidden sm:inline">
+                  {loggingOut ? "..." : "Sign Out"}
                 </span>
-                <Button
-                  variant="outline"
-                  className="h-10 px-3"
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span className="hidden sm:inline">
-                    {loggingOut ? "..." : "Sign Out"}
-                  </span>
-                </Button>
-              </>
+              </Button>
             )}
           </div>
         </div>
